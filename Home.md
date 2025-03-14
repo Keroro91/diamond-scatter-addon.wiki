@@ -18,13 +18,23 @@ Développer un addon pour Blender permettant d'instancier des diamants de diffé
 | random_rotation_amount  | Float    | 0.0              | Amplitude de rotation aléatoire des diamants |
 | random_rotation_seed    | Int      | 0                | Seed pour la rotation aléatoire |
 | merge_result            | Boolean  | False            | Fusionne les objets après génération |
+| target_mesh             | Object.  | 	None	        | Mesh à remplir avec des diamants| 
+surface_attribute_name	  | String.   | "diamond_surface" | Nom de l’attribut utilisé pour définir la surface| 
 
 ## 3. Fonctionnalités principales
 
 ### 3.1 Sélection et validation de la surface
-- Sélection de l'objet cible dans la scène Blender.
-- Vérification de l'existence d'un Face Map pour définir la surface à remplir.
-- Si aucun Face Map n'est détecté, affichage d'un message d'erreur : "Surface object: no face map detected".
+✅ On va utiliser un Attribute de type Boolean sur les faces du mesh cible pour définir la surface à remplir.
+
+- 🛠️ Fonctionnement
+	1.	L’utilisateur sélectionne un objet mesh (target_mesh).
+	2.	Il sélectionne les faces à remplir en mode Edit.
+	3.	Il clique sur le bouton "Définir Surface", qui :
+	•	Vérifie si l’objet sélectionné est bien un mesh.
+	•	Vérifie si des faces sont bien sélectionnées.
+	•	Crée un Attribute nommé "diamond_surface" de type Boolean et assigne True aux faces sélectionnées.
+	4.	Si aucune face n’est sélectionnée, un message d’erreur s’affiche.
+	5.	Le nom de l’attribut utilisé est affiché dans l’UI pour plus de clarté.
 
 ### 3.2 Paramétrage des diamants
 - **Mesh de diamant** : Objet fourni par l'utilisateur.
